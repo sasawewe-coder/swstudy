@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>미디어 감상 기록기 (Media Review Diary)</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts Outfit & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar: Brand, Stats & Filters -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 21a9 9 0 130-18 9 9 0 030 18z"/>
+          <path d="M12 7v10M8 12h8"/>
+        </svg>
+        <h1>Media Diary</h1>
+      </div>
+
+      <!-- 테마 토글 버튼 -->
+      <div class="theme-toggle-wrapper">
+        <button type="button" id="btn-theme-toggle" class="btn-theme-toggle" title="화면 테마 변경">
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span class="toggle-text">테마 전환</span>
+        </button>
+      </div>
+
+      <!-- Dashboard Statistics (Mini Charts / Counts) -->
+      <div class="dashboard">
+        <h3 class="section-title">내 통계</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-count">0</span>
+            <span class="stat-label">총 기록 수</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-avg-rating">0.0</span>
+            <span class="stat-label">평균 별점</span>
+          </div>
+        </div>
+        
+        <div class="category-breakdown">
+          <span class="stat-label">카테고리별 현황</span>
+          <div class="category-bar-wrapper">
+            <div class="category-bar" id="cat-bar-drama" style="width: 0%;" title="드라마"></div>
+            <div class="category-bar" id="cat-bar-movie" style="width: 0%;" title="영화"></div>
+            <div class="category-bar" id="cat-bar-book" style="width: 0%;" title="책"></div>
+            <div class="category-bar" id="cat-bar-play" style="width: 0%;" title="연극"></div>
+            <div class="category-bar" id="cat-bar-etc" style="width: 0%;" title="기타"></div>
+          </div>
+          <div class="category-legends">
+            <span class="legend drama">드라마</span>
+            <span class="legend movie">영화</span>
+            <span class="legend book">책</span>
+            <span class="legend play">연극</span>
+            <span class="legend etc">기타</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-section">
+        <h3 class="section-title">작품 분류</h3>
+        <ul class="filter-list">
+          <li class="filter-item active" data-filter="all">
+            <span class="filter-color all"></span>
+            <span class="filter-name">전체 보기</span>
+            <span class="filter-count" id="count-all">0</span>
+          </li>
+          <li class="filter-item" data-filter="드라마">
+            <span class="filter-color drama"></span>
+            <span class="filter-name">드라마</span>
+            <span class="filter-count" id="count-drama">0</span>
+          </li>
+          <li class="filter-item" data-filter="영화">
+            <span class="filter-color movie"></span>
+            <span class="filter-name">영화</span>
+            <span class="filter-count" id="count-movie">0</span>
+          </li>
+          <li class="filter-item" data-filter="책">
+            <span class="filter-color book"></span>
+            <span class="filter-name">책</span>
+            <span class="filter-count" id="count-book">0</span>
+          </li>
+          <li class="filter-item" data-filter="연극">
+            <span class="filter-color play"></span>
+            <span class="filter-name">연극</span>
+            <span class="filter-count" id="count-play">0</span>
+          </li>
+          <li class="filter-item" data-filter="기타">
+            <span class="filter-color etc"></span>
+            <span class="filter-name">기타</span>
+            <span class="filter-count" id="count-etc">0</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Upper Section: Writing Form (Expands / Collapses or stands nicely) -->
+      <section class="form-section glass-panel">
+        <h2 class="form-title">새로운 감상 남기기</h2>
+        <form id="review-form" autocomplete="off">
+          <div class="form-grid">
+            
+            <!-- Date & Category -->
+            <div class="form-group">
+              <label for="review-date">언제 감상하셨나요?</label>
+              <input type="date" id="review-date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="review-category">카테고리</label>
+              <select id="review-category" required>
+                <option value="" disabled selected>선택해주세요</option>
+                <option value="드라마">드라마 📺</option>
+                <option value="영화">영화 🎬</option>
+                <option value="책">책 📚</option>
+                <option value="연극">연극 🎭</option>
+                <option value="기타">기타 ✨</option>
+              </select>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group col-span-2">
+              <label for="review-title">작품 이름</label>
+              <input type="text" id="review-title" placeholder="감상하신 작품의 제목을 적어주세요." required>
+            </div>
+
+            <!-- Creator & Cast (Optional) -->
+            <div class="form-group">
+              <label for="review-creator">제작자 <span class="optional">(선택)</span></label>
+              <input type="text" id="review-creator" placeholder="감독, 작가, 연출가 등">
+            </div>
+
+            <div class="form-group">
+              <label for="review-cast">출연 배우 <span class="optional">(선택)</span></label>
+              <input type="text" id="review-cast" placeholder="주요 배우, 아티스트 등">
+            </div>
+
+            <!-- 대사 한마디 (선택) -->
+            <div class="form-group col-span-2">
+              <label for="review-quote">기억에 남는 대사/문장 <span class="optional">(선택)</span></label>
+              <input type="text" id="review-quote" placeholder="작품 속 인상 깊었던 명대사나 문장을 적어주세요.">
+            </div>
+
+            <!-- Rating (Interactive Star System) -->
+            <div class="form-group col-span-2 rating-group">
+              <label>나의 평점</label>
+              <div class="star-rating" id="star-rating-container">
+                <span class="star" data-rating="1">★</span>
+                <span class="star" data-rating="2">★</span>
+                <span class="star" data-rating="3">★</span>
+                <span class="star" data-rating="4">★</span>
+                <span class="star" data-rating="5">★</span>
+              </div>
+              <input type="hidden" id="review-rating" value="0" required>
+            </div>
+
+            <!-- Thoughts / Review -->
+            <div class="form-group col-span-2">
+              <label for="review-content">작품 후기</label>
+              <textarea id="review-content" rows="6" placeholder="작품을 보고 느낀 감상이나 인상 깊었던 점을 자유롭게 기록해 보세요." required></textarea>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 13l4 4L19 7"/>
+              </svg>
+              작성 완료
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset">초기화</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lower Section: Review Diary List -->
+      <section class="list-section">
+        <div class="list-header">
+          <h2 class="list-title"><span id="current-filter-title">전체</span> 기록 목록</h2>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="search-input" placeholder="기록 검색...">
+          </div>
+        </div>
+
+        <div class="review-grid" id="review-grid-container">
+          <!-- Empty State (Fallback when no reviews) -->
+          <div class="empty-state" id="empty-state-view">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+              <path d="M12 8v4M12 16h.01"/>
+            </svg>
+            <p>등록된 감상 기록이 없습니다.<br>상단의 폼을 작성해 첫 기록을 남겨보세요!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Detail / Summary Modal -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      
+      <div class="modal-header">
+        <span class="modal-badge" id="modal-category">영화</span>
+        <h2 class="modal-title" id="modal-title">작품 이름이 여기에 표시됩니다</h2>
+        <div class="modal-date" id="modal-date">감상일: 2026-06-20</div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Metadata cards -->
+        <div class="modal-meta-grid">
+          <div class="modal-meta-card">
+            <span class="meta-label">제작자</span>
+            <span class="meta-val" id="modal-creator">-</span>
+          </div>
+          <div class="modal-meta-card">
+            <span class="meta-label">출연 배우</span>
+            <span class="meta-val" id="modal-cast">-</span>
+          </div>
+          <div class="modal-meta-card col-span-2">
+            <span class="meta-label">나의 평점</span>
+            <div class="modal-stars" id="modal-stars">
+              ★★★★★
+            </div>
+          </div>
+          <div class="modal-meta-card col-span-2" id="modal-quote-container" style="display: none;">
+            <span class="meta-label">기억에 남는 대사</span>
+            <span class="meta-val quote-text" id="modal-quote">-</span>
+          </div>
+        </div>
+
+        <div class="modal-review-content">
+          <h4 class="content-header">감상평 및 후기</h4>
+          <p id="modal-content">여기에 사용자가 작성한 작품의 상세 후기글이 표시됩니다. 줄바꿈과 띄어쓰기가 보존되어 출력됩니다.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btn-delete-review" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);">
+          기록 삭제
+        </button>
+        <button class="btn btn-primary" id="btn-confirm-modal">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
